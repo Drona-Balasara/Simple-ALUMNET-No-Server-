@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - ALUMNET</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #002366 0%, #87CEEB 50%, #002366 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            height: 80px;
+        }
+
+        .nav-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, #87CEEB 0%, #002366 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .page-section {
+            width: 100%;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+            background: linear-gradient(135deg, #F9FAfb 0%, #e2e8f0 50%, #f1f5f9 100%);
+        }
+
+        .chatbot-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            height: calc(100vh - 140px);
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #002366 0%, #87CEEB 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .chat-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .ai-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            max-width: 80%;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, #002366, #87CEEB);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #87CEEB, #002366);
+            color: white;
+        }
+
+        .message-content {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 35, 102, 0.1);
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #002366, #87CEEB);
+            color: white;
+        }
+
+        .message-text {
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .message-time {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .quick-questions {
+            padding: 1rem 2rem;
+            border-top: 1px solid rgba(0, 35, 102, 0.1);
+        }
+
+        .quick-questions-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 1rem;
+        }
+
+        .quick-questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .quick-question {
+            background: rgba(135, 206, 235, 0.1);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            color: #002366;
+            padding: 8px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quick-question:hover {
+            background: rgba(135, 206, 235, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .chat-input-container {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(0, 35, 102, 0.1);
+            background: rgba(249, 250, 251, 0.5);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid rgba(0, 35, 102, 0.1);
+            border-radius: 20px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            resize: none;
+            min-height: 20px;
+            max-height: 100px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #87CEEB;
+            box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #002366 0%, #87CEEB 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 35, 102, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 35, 102, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-style: italic;
+            padding: 1rem 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #87CEEB;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .capabilities {
+            padding: 1rem 2rem;
+            background: rgba(135, 206, 235, 0.05);
+            border-top: 1px solid rgba(0, 35, 102, 0.1);
+        }
+
+        .capabilities-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 0.5rem;
+        }
+
+        .capabilities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .capability {
+            background: white;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            color: #002366;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-section {
+                padding: 1rem;
+            }
+            
+            .chatbot-container {
+                height: calc(100vh - 120px);
+            }
+            
+            .quick-questions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-brand">🎓 ALUMNET</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="jobs.html" class="nav-link">💼 Jobs</a>
+                <a href="events.html" class="nav-link">📅 Events</a>
+                <a href="community.html" class="nav-link">💬 Community</a>
+                <a href="resume.html" class="nav-link">📄 Resume</a>
+                <a href="chatbot.html" class="nav-link active">🤖 AI Chat</a>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                <div class="user-badge">
+                    <span id="userIcon">👨‍🎓</span>
+                    <span id="userName">John Doe</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Chatbot Section -->
+    <section class="page-section">
+        <div class="chatbot-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="ai-avatar">🤖</div>
+                <h1 class="chat-title">AI Career Assistant</h1>
+                <p class="chat-subtitle">Your personal guide for career development and professional growth</p>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p class="message-text">Hello! I'm your AI Career Assistant. I'm here to help you with career advice, job search strategies, resume tips, interview preparation, and more. How can I assist you today?</p>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Questions -->
+            <div class="quick-questions">
+                <div class="quick-questions-title">💡 Quick Questions</div>
+                <div class="quick-questions-grid">
+                    <button class="quick-question" onclick="askQuestion('How do I improve my resume?')">
+                        📄 How do I improve my resume?
+                    </button>
+                    <button class="quick-question" onclick="askQuestion('What are good interview tips?')">
+                        💼 What are good interview tips?
+                    </button>
+                    <button class="quick-question" onclick="askQuestion('How do I negotiate salary?')">
+                        💰 How do I negotiate salary?
+                    </button>
+                    <button class="quick-question" onclick="askQuestion('Career change advice?')">
+                        🔄 Career change advice?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Ask me anything about your career..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <span>Send</span>
+                        <span>📤</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Capabilities -->
+            <div class="capabilities">
+                <div class="capabilities-title">🎯 I can help with:</div>
+                <div class="capabilities-list">
+                    <span class="capability">Resume Review</span>
+                    <span class="capability">Interview Prep</span>
+                    <span class="capability">Career Planning</span>
+                    <span class="capability">Job Search</span>
+                    <span class="capability">Networking</span>
+                    <span class="capability">Skill Development</span>
+                    <span class="capability">Salary Negotiation</span>
+                    <span class="capability">Industry Insights</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentUser = null;
+        let isTyping = false;
+
+        // AI responses database
+        const aiResponses = {
+            'resume': [
+                "Here are some key tips to improve your resume:\n\n1. **Tailor for each job** - Customize your resume for specific positions\n2. **Use action verbs** - Start bullet points with strong verbs like 'developed', 'implemented', 'led'\n3. **Quantify achievements** - Include numbers and percentages where possible\n4. **Keep it concise** - Aim for 1-2 pages maximum\n5. **Professional format** - Use clean, readable fonts and consistent formatting\n\nWould you like me to elaborate on any of these points?",
+                "Great question! A strong resume should highlight your most relevant experiences and achievements. Focus on results rather than just responsibilities. For example, instead of 'Managed social media accounts', write 'Increased social media engagement by 40% through strategic content planning'."
+            ],
+            'interview': [
+                "Here are essential interview tips:\n\n1. **Research the company** - Know their mission, values, and recent news\n2. **Practice common questions** - Prepare STAR method responses\n3. **Prepare questions** - Show interest by asking thoughtful questions\n4. **Dress appropriately** - Match or slightly exceed the company dress code\n5. **Arrive early** - Plan to arrive 10-15 minutes before your appointment\n6. **Follow up** - Send a thank-you email within 24 hours\n\nWhat specific aspect of interviewing would you like to focus on?",
+                "Interviews can be nerve-wracking, but preparation is key! Practice your elevator pitch, prepare specific examples that demonstrate your skills, and remember that the interview is also your chance to evaluate if the company is right for you."
+            ],
+            'salary': [
+                "Salary negotiation tips:\n\n1. **Research market rates** - Use sites like Glassdoor, PayScale, and LinkedIn Salary Insights\n2. **Know your worth** - List your achievements and unique value\n3. **Wait for the right moment** - Usually after receiving an offer\n4. **Be confident but flexible** - Present your case professionally\n5. **Consider the full package** - Benefits, PTO, growth opportunities\n6. **Practice your pitch** - Rehearse what you'll say\n\nRemember, the worst they can say is no, and many employers expect some negotiation!",
+                "Great question! When negotiating salary, focus on the value you bring to the organization. Highlight your achievements, skills, and how you can contribute to their success. Always be professional and prepared with market research to support your request."
+            ],
+            'career': [
+                "Career change can be exciting! Here's how to approach it:\n\n1. **Self-assessment** - Identify your transferable skills and interests\n2. **Research new field** - Understand requirements and growth prospects\n3. **Network actively** - Connect with professionals in your target industry\n4. **Gain relevant skills** - Take courses, certifications, or volunteer\n5. **Start gradually** - Consider transitional roles or side projects\n6. **Update your brand** - Revise resume and LinkedIn to reflect new direction\n\nWhat field are you considering transitioning to?",
+                "Career transitions require strategic planning. Start by identifying what aspects of your current role you enjoy and want to keep, then research how those skills apply to your target field. Consider informational interviews with professionals in your desired industry."
+            ],
+            'networking': [
+                "Networking is crucial for career success! Here's how to do it effectively:\n\n1. **Be genuine** - Focus on building real relationships, not just collecting contacts\n2. **Give before you get** - Offer help and value to others first\n3. **Use multiple channels** - LinkedIn, industry events, alumni networks, professional associations\n4. **Follow up** - Maintain connections with regular, meaningful contact\n5. **Be prepared** - Have your elevator pitch ready\n6. **Quality over quantity** - Better to have fewer strong connections than many weak ones\n\nWhat networking opportunities are available in your field?",
+                "Remember, networking isn't just about finding jobs - it's about building mutually beneficial professional relationships. Alumni networks like ALUMNET are perfect for this! Don't be afraid to reach out to fellow alumni for advice and insights."
+            ],
+            'default': [
+                "That's a great question! I'd be happy to help you with career-related topics. I can assist with resume writing, interview preparation, job search strategies, career planning, networking, and professional development. What specific area would you like to explore?",
+                "I'm here to support your career journey! Whether you're looking for job search advice, want to improve your professional skills, or need guidance on career decisions, I'm ready to help. What's on your mind?",
+                "Thanks for reaching out! I specialize in career development and can help with various professional topics. Feel free to ask me about anything related to your career growth, job applications, or professional development goals."
+            ]
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            setupChatInput();
+        });
+
+        function checkAuth() {
+            const userData = localStorage.getItem('alumnet_user');
+            if (!userData) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userIcon').textContent = currentUser.role === 'alumni' ? '👩‍💼' : '👨‍🎓';
+        }
+
+        function logout() {
+            localStorage.removeItem('alumnet_user');
+            window.location.href = 'auth.html';
+        }
+
+        function setupChatInput() {
+            const chatInput = document.getElementById('chatInput');
+            
+            // Auto-resize textarea
+            chatInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+            });
+
+            // Send on Enter (but allow Shift+Enter for new lines)
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message || isTyping) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            
+            // Clear input
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            
+            // Show typing indicator and get AI response
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getAIResponse(message);
+                addMessage(response, 'ai');
+            }, 1500 + Math.random() * 1000); // Random delay for realism
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'ai' ? '🤖' : currentUser.name.split(' ').map(n => n[0]).join('');
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <p class="message-text">${text.replace(/\n/g, '<br>')}</p>
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            if (isTyping) return;
+            
+            isTyping = true;
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div>
+                    AI is typing
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Disable send button
+            document.getElementById('sendBtn').disabled = true;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            
+            isTyping = false;
+            document.getElementById('sendBtn').disabled = false;
+        }
+
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Determine response category based on keywords
+            let category = 'default';
+            
+            if (lowerMessage.includes('resume') || lowerMessage.includes('cv')) {
+                category = 'resume';
+            } else if (lowerMessage.includes('interview') || lowerMessage.includes('job interview')) {
+                category = 'interview';
+            } else if (lowerMessage.includes('salary') || lowerMessage.includes('negotiate') || lowerMessage.includes('pay')) {
+                category = 'salary';
+            } else if (lowerMessage.includes('career change') || lowerMessage.includes('transition') || lowerMessage.includes('switch career')) {
+                category = 'career';
+            } else if (lowerMessage.includes('network') || lowerMessage.includes('networking') || lowerMessage.includes('connect')) {
+                category = 'networking';
+            }
+            
+            // Get random response from category
+            const responses = aiResponses[category];
+            const randomIndex = Math.floor(Math.random() * responses.length);
+            
+            return responses[randomIndex];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - ALUMNET</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #002366 0%, #87CEEB 50%, #002366 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            height: 80px;
+        }
+
+        .nav-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, #87CEEB 0%, #002366 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .page-section {
+            width: 100%;
+            min-height: calc(100vh - 80px);
+            padding: 4rem 3rem;
+            background: linear-gradient(135deg, #F9FAfb 0%, #e2e8f0 50%, #f1f5f9 100%);
+        }
+
+        .community-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .community-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .community-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: #002366;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 35, 102, 0.1);
+        }
+
+        .community-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .create-post {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .create-post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #002366, #87CEEB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .post-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid rgba(0, 35, 102, 0.1);
+            border-radius: 25px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .post-input:focus {
+            outline: none;
+            border-color: #87CEEB;
+            box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.1);
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .post-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-option {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .post-option:hover {
+            background: rgba(135, 206, 235, 0.1);
+            color: #002366;
+        }
+
+        .post-btn {
+            background: linear-gradient(135deg, #002366 0%, #87CEEB 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 35, 102, 0.3);
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 35, 102, 0.4);
+        }
+
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(31, 38, 135, 0.2);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-author-info {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 0.25rem;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .post-category {
+            background: rgba(135, 206, 235, 0.1);
+            color: #002366;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+        }
+
+        .post-content {
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .post-engagement {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 35, 102, 0.1);
+        }
+
+        .engagement-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .engagement-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .engagement-btn:hover {
+            background: rgba(135, 206, 235, 0.1);
+            color: #002366;
+        }
+
+        .engagement-btn.active {
+            background: rgba(135, 206, 235, 0.2);
+            color: #002366;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 35px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 1rem;
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 35, 102, 0.1);
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-number {
+            background: linear-gradient(135deg, #002366, #87CEEB);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .trending-content {
+            flex: 1;
+        }
+
+        .trending-topic {
+            font-weight: 500;
+            color: #002366;
+            font-size: 14px;
+        }
+
+        .trending-posts {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 35, 102, 0.1);
+        }
+
+        .member-item:last-child {
+            border-bottom: none;
+        }
+
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #002366, #87CEEB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 500;
+            color: #002366;
+            font-size: 14px;
+        }
+
+        .member-role {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .page-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-brand">🎓 ALUMNET</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="jobs.html" class="nav-link">💼 Jobs</a>
+                <a href="events.html" class="nav-link">📅 Events</a>
+                <a href="community.html" class="nav-link active">💬 Community</a>
+                <a href="resume.html" class="nav-link">📄 Resume</a>
+                <a href="chatbot.html" class="nav-link">🤖 AI Chat</a>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                <div class="user-badge">
+                    <span id="userIcon">👨‍🎓</span>
+                    <span id="userName">John Doe</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Community Section -->
+    <section class="page-section">
+        <div class="community-container">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Header -->
+                <div class="community-header">
+                    <h1 class="community-title">💬 Alumni Community</h1>
+                    <p class="community-subtitle">Connect, share, and learn from fellow alumni worldwide</p>
+                </div>
+
+                <!-- Create Post -->
+                <div class="create-post">
+                    <div class="create-post-header">
+                        <div class="user-avatar" id="createPostAvatar">JD</div>
+                        <input type="text" class="post-input" id="postInput" placeholder="What's on your mind? Share with the community...">
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-options">
+                            <button class="post-option">📷 Photo</button>
+                            <button class="post-option">📊 Poll</button>
+                            <button class="post-option">🔗 Link</button>
+                        </div>
+                        <button class="post-btn" onclick="createPost()">Post</button>
+                    </div>
+                </div>
+
+                <!-- Posts Container -->
+                <div class="posts-container" id="postsContainer">
+                    <!-- Posts will be populated here -->
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Trending Topics -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">🔥 Trending Topics</h3>
+                    <div class="trending-item">
+                        <div class="trending-number">1</div>
+                        <div class="trending-content">
+                            <div class="trending-topic">#CareerAdvice</div>
+                            <div class="trending-posts">156 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-number">2</div>
+                        <div class="trending-content">
+                            <div class="trending-topic">#TechTrends</div>
+                            <div class="trending-posts">89 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-number">3</div>
+                        <div class="trending-content">
+                            <div class="trending-topic">#Networking</div>
+                            <div class="trending-posts">67 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-number">4</div>
+                        <div class="trending-content">
+                            <div class="trending-topic">#StartupLife</div>
+                            <div class="trending-posts">45 posts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Members -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">👥 Active Members</h3>
+                    <div class="member-item">
+                        <div class="member-avatar">SJ</div>
+                        <div class="member-info">
+                            <div class="member-name">Sarah Johnson</div>
+                            <div class="member-role">Alumni • Software Engineer</div>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <div class="member-avatar">MR</div>
+                        <div class="member-info">
+                            <div class="member-name">Mike Rodriguez</div>
+                            <div class="member-role">Alumni • Product Manager</div>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <div class="member-avatar">EL</div>
+                        <div class="member-info">
+                            <div class="member-name">Emily Liu</div>
+                            <div class="member-role">Student • Computer Science</div>
+                        </div>
+                    </div>
+                    <div class="member-item">
+                        <div class="member-avatar">DW</div>
+                        <div class="member-info">
+                            <div class="member-name">David Wilson</div>
+                            <div class="member-role">Alumni • Data Scientist</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">📂 Categories</h3>
+                    <div class="trending-item">
+                        <div class="trending-content">
+                            <div class="trending-topic">💼 Career Advice</div>
+                            <div class="trending-posts">234 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-content">
+                            <div class="trending-topic">🚀 Entrepreneurship</div>
+                            <div class="trending-posts">156 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-content">
+                            <div class="trending-topic">💻 Tech Discussion</div>
+                            <div class="trending-posts">189 posts</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-content">
+                            <div class="trending-topic">🎓 Student Life</div>
+                            <div class="trending-posts">98 posts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample posts data
+        const postsData = [
+            {
+                id: 1,
+                author: "Sarah Johnson",
+                authorAvatar: "SJ",
+                role: "Alumni • Software Engineer at TechCorp",
+                time: "2 hours ago",
+                category: "Career Advice",
+                content: "Just wanted to share some insights from my recent job search. The tech market is competitive, but don't give up! Focus on building projects that showcase your skills, and don't underestimate the power of networking. Happy to help anyone with resume reviews or mock interviews! 💪",
+                likes: 24,
+                comments: 8,
+                shares: 3,
+                liked: false
+            },
+            {
+                id: 2,
+                author: "Mike Rodriguez",
+                authorAvatar: "MR",
+                role: "Alumni • Product Manager at StartupXYZ",
+                time: "5 hours ago",
+                category: "Entrepreneurship",
+                content: "Exciting news! Our startup just closed Series A funding! 🎉 It's been an incredible journey from our university days to now. For anyone thinking about starting their own company, my advice is: start small, validate your idea early, and surround yourself with amazing people. The alumni network has been invaluable throughout this process.",
+                likes: 67,
+                comments: 15,
+                shares: 12,
+                liked: true
+            },
+            {
+                id: 3,
+                author: "Emily Liu",
+                authorAvatar: "EL",
+                role: "Student • Computer Science",
+                time: "1 day ago",
+                category: "Student Life",
+                content: "Looking for advice on choosing between multiple internship offers. I have options at a big tech company, a startup, and a research lab. Each has its pros and cons. How did you decide on your first internship? What factors should I prioritize? Any insights would be greatly appreciated! 🤔",
+                likes: 18,
+                comments: 22,
+                shares: 5,
+                liked: false
+            },
+            {
+                id: 4,
+                author: "David Wilson",
+                authorAvatar: "DW",
+                role: "Alumni • Data Scientist at DataFlow",
+                time: "2 days ago",
+                category: "Tech Discussion",
+                content: "The AI revolution is here, and it's transforming every industry! Just finished implementing a machine learning model that improved our customer retention by 35%. For students interested in AI/ML, I highly recommend focusing on practical projects. Theory is important, but hands-on experience is what employers really value. Happy to share some project ideas! 🤖",
+                likes: 45,
+                comments: 12,
+                shares: 8,
+                liked: false
+            }
+        ];
+
+        let currentUser = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            displayPosts();
+        });
+
+        function checkAuth() {
+            const userData = localStorage.getItem('alumnet_user');
+            if (!userData) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userIcon').textContent = currentUser.role === 'alumni' ? '👩‍💼' : '👨‍🎓';
+            
+            // Set user avatar in create post
+            const initials = currentUser.name.split(' ').map(n => n[0]).join('');
+            document.getElementById('createPostAvatar').textContent = initials;
+        }
+
+        function logout() {
+            localStorage.removeItem('alumnet_user');
+            window.location.href = 'auth.html';
+        }
+
+        function displayPosts() {
+            const postsContainer = document.getElementById('postsContainer');
+            
+            postsContainer.innerHTML = postsData.map(post => `
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-avatar">${post.authorAvatar}</div>
+                        <div class="post-author-info">
+                            <div class="post-author">${post.author}</div>
+                            <div class="post-meta">${post.role} • ${post.time}</div>
+                        </div>
+                        <div class="post-category">${post.category}</div>
+                    </div>
+                    
+                    <div class="post-content">${post.content}</div>
+                    
+                    <div class="post-engagement">
+                        <div class="engagement-actions">
+                            <button class="engagement-btn ${post.liked ? 'active' : ''}" onclick="toggleLike(${post.id})">
+                                👍 ${post.likes}
+                            </button>
+                            <button class="engagement-btn" onclick="showComments(${post.id})">
+                                💬 ${post.comments}
+                            </button>
+                            <button class="engagement-btn" onclick="sharePost(${post.id})">
+                                🔄 ${post.shares}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function createPost() {
+            const postInput = document.getElementById('postInput');
+            const content = postInput.value.trim();
+            
+            if (!content) {
+                alert('Please write something to post!');
+                return;
+            }
+            
+            // Create new post
+            const newPost = {
+                id: postsData.length + 1,
+                author: currentUser.name,
+                authorAvatar: currentUser.name.split(' ').map(n => n[0]).join(''),
+                role: `${currentUser.role === 'alumni' ? 'Alumni' : 'Student'} • ${currentUser.role === 'alumni' ? currentUser.position || 'Professional' : 'Student'}`,
+                time: "Just now",
+                category: "General",
+                content: content,
+                likes: 0,
+                comments: 0,
+                shares: 0,
+                liked: false
+            };
+            
+            // Add to beginning of posts array
+            postsData.unshift(newPost);
+            
+            // Clear input and refresh display
+            postInput.value = '';
+            displayPosts();
+            
+            // Show success message
+            alert('Post created successfully! 🎉');
+        }
+
+        function toggleLike(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (post) {
+                if (post.liked) {
+                    post.likes--;
+                    post.liked = false;
+                } else {
+                    post.likes++;
+                    post.liked = true;
+                }
+                displayPosts();
+            }
+        }
+
+        function showComments(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (post) {
+                alert(`Comments for "${post.author}'s post":\n\nThis feature would show a comments modal in a full implementation. For now, showing ${post.comments} comments.`);
+            }
+        }
+
+        function sharePost(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (post) {
+                const confirmed = confirm(`Share "${post.author}'s post"?`);
+                if (confirmed) {
+                    post.shares++;
+                    displayPosts();
+                    alert('Post shared successfully! 🔄');
+                }
+            }
+        }
+
+        // Add enter key support for creating posts
+        document.getElementById('postInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                createPost();
+            }
+        });
+    </script>
+</body>
+</html>
